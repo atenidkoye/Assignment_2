@@ -2,13 +2,13 @@
 const express = require("express");
 const fs =  require("fs");
 const path = require("path");
-const hndlebrs = require("express-handlebars");
-const app = require();
+const exphbs = require("express-handlebars");
+const app = express();
 const PORT = 3000;
 
 
 // setting up handlebars
-app.engine("handlebars", hndlebrs.engine());
+app.engine("handlebars", exphbs.engine());
 app.set("view engine", "handlebars");
 
 // middleware
@@ -18,15 +18,15 @@ app.use(express.static(path.join(__dirname, "public")));
 
 
 //read data
-const data = path.join(__dirname, "data", "movies.json");
+const datapath = path.join(__dirname, "Data", "movies.json");
 
 function getMovies(){
-    const data = fs.readFileSync(data);
-    return JSON.parse(data);
+    const file = fs.readFileSync(datapath);
+    return JSON.parse(file);
 }
 
 function saveMovies(movies){
-    fs.writeFileSync(data, JSON.stringify(movies, null, 2))
+    fs.writeFileSync(datapath, JSON.stringify(movies, null, 2))
 };
 
 // home route
@@ -35,13 +35,13 @@ app.get("/", (req, res) => {
 });
 
 //movie page
-app.get("(/movies", (req, res) => {
+app.get("/movies", (req, res) => {
     const movies = getMovies();
-    res.render("movies", {movies});
+    res.render("movies", { movies });
 });
 
 // add movie
-app.get("/movies", (req, res) => {
+app.get("/add-movie", (req, res) => {
     res.render("addMovie");
 });
 //Handle add movie
@@ -49,10 +49,10 @@ app.post("/movies", (req, res) => {
     const movies = getMovies();
 
     const newMovie = {
-        id: movies.lenght + 1,
+        id: movies.length + 1,
         title: req.body.title,
         is_available: req.body.is_available,
-        year_of_production = req.body.year_of_production
+        year_of_production: req.body.year_of_production
     };
     movies.push(newMovie);
     saveMovies(movies)
