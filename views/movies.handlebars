@@ -2,6 +2,11 @@
 
 <ul>
     {{#each movies}}
-    <li>{{this.title}}  ({{this.year_of_production}})</li>
+    <li>{{this.title}}  ({{this.year_of_production}})
+
+        <form action="/movies/delete/{{this.id}}" method="POST">
+            <button type="submit">Delete movie</button>
+        </form>
+    </li>
     {{/each}}
 </ul>
